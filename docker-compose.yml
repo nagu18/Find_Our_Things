@@ -1,0 +1,47 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lost-items-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/lost-items-portal
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-secret}
+      ADMIN_NAME: ${ADMIN_NAME:-Portal Admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe123!}
+      ADMIN_PHONE: ${ADMIN_PHONE:-9876543210}
+      MONGO_CONNECT_RETRIES: ${MONGO_CONNECT_RETRIES:-15}
+      MONGO_CONNECT_RETRY_DELAY_MS: ${MONGO_CONNECT_RETRY_DELAY_MS:-3000}
+    ports:
+      - "3000:3000"
+    volumes:
+      - item-uploads:/app/public/uploads/items
+
+  mongo:
+    image: mongo:8.0
+    container_name: lost-items-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "echo 'db.runCommand({ ping: 1 }).ok' | mongosh mongodb://127.0.0.1:27017/test --quiet | grep 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mongo-data:
+  item-uploads:

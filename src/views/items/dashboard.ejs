@@ -1,0 +1,63 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="section-block compact-section page-masthead">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Your Space</p>
+      <h1>Dashboard</h1>
+      <p class="masthead-copy">
+        Keep an eye on your reports, review active leads, and close the loop
+        once something is recovered.
+      </p>
+    </div>
+    <a class="button small-button" href="/items/new">Post another item</a>
+  </div>
+
+  <div class="filter-intro dashboard-intro">
+    <p>Track every listing you created, watch matches appear, and mark items as recovered once they are back with the owner.</p>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card stat-card-highlight">
+      <span class="stat-label">Total Items</span>
+      <strong><%= stats.total %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Open</span>
+      <strong><%= stats.open %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Matched</span>
+      <strong><%= stats.matched %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Recovered</span>
+      <strong><%= stats.recovered %></strong>
+    </article>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Your Listings</p>
+      <h2>Manage your submitted items</h2>
+    </div>
+  </div>
+
+  <% if (items.length) { %>
+  <div class="card-grid">
+    <% items.forEach((item) => { %>
+    <%- include('../partials/item-card', { item }) %>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <h3>No items posted yet</h3>
+    <p>Start by reporting a lost or found item so the portal can suggest matches.</p>
+  </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

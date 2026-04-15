@@ -1,0 +1,38 @@
+<article class="item-card item-card-<%= item.type %>">
+  <div class="item-card-accent"></div>
+  <% if (item.imageUrl) { %>
+  <a href="/items/<%= item._id %>" class="item-image-link">
+    <img
+      src="<%= item.imageUrl %>"
+      alt="<%= item.title %> photo"
+      class="item-card-image"
+      loading="lazy"
+    />
+  </a>
+  <% } %>
+  <div class="item-card-top">
+    <span class="pill pill-<%= item.type %>"><%= capitalize(item.type) %></span>
+    <span class="pill pill-neutral"><%= capitalize(item.status) %></span>
+  </div>
+
+  <div class="item-card-header">
+    <div class="item-avatar"><%= item.category ? item.category.charAt(0) : '?' %></div>
+    <div class="item-title-wrap">
+      <h3><a href="/items/<%= item._id %>"><%= item.title %></a></h3>
+      <p class="item-category-label"><%= item.category %></p>
+    </div>
+  </div>
+
+  <div class="item-meta-grid">
+    <span><strong>Location</strong><em><%= item.location %></em></span>
+    <span><strong>Date</strong><em><%= formatDate(item.incidentDate) %></em></span>
+  </div>
+
+  <p><%= truncate(item.description, 130) %></p>
+
+  <% if (item.reporter && item.reporter.name) { %>
+  <p class="card-caption">Posted by <%= item.reporter.name %></p>
+  <% } %>
+
+  <a href="/items/<%= item._id %>" class="text-link">View details</a>
+</article>

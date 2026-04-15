@@ -1,0 +1,134 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="section-block compact-section page-masthead">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">New Listing</p>
+      <h1>Report a lost or found item</h1>
+      <p class="masthead-copy">
+        Add strong details, attach a photo, and give the portal enough context
+        to surface good matches.
+      </p>
+    </div>
+    <div class="masthead-pills">
+      <span class="feature-chip">Photo upload</span>
+      <span class="feature-chip">Match suggestions</span>
+      <span class="feature-chip">Owner contact flow</span>
+    </div>
+  </div>
+
+  <div class="form-split-shell">
+  <div class="form-card wide-form-card">
+    <div class="form-card-topline"></div>
+    <form action="/items" method="POST" enctype="multipart/form-data" class="stack-form">
+      <div class="form-grid">
+        <label>
+          <span>Type</span>
+          <select name="type" required>
+            <option value="">Select type</option>
+            <% types.forEach((type) => { %>
+            <option value="<%= type %>" <%= formData.type === type ? 'selected' : '' %>>
+              <%= capitalize(type) %>
+            </option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label>
+          <span>Category</span>
+          <select name="category" required>
+            <option value="">Select category</option>
+            <% categories.forEach((category) => { %>
+            <option value="<%= category %>" <%= formData.category === category ? 'selected' : '' %>>
+              <%= category %>
+            </option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label>
+          <span>Title</span>
+          <input
+            type="text"
+            name="title"
+            value="<%= formData.title || '' %>"
+            placeholder="Black backpack, student ID, earbuds..."
+            required
+          />
+        </label>
+
+        <label>
+          <span>Location</span>
+          <input
+            type="text"
+            name="location"
+            value="<%= formData.location || '' %>"
+            placeholder="Library, cafeteria, front gate..."
+            required
+          />
+        </label>
+
+        <label>
+          <span>Incident date</span>
+          <input
+            type="date"
+            name="incidentDate"
+            value="<%= formData.incidentDate || '' %>"
+            required
+          />
+        </label>
+      </div>
+
+      <label class="file-field">
+        <span>Item photo</span>
+        <input type="file" name="itemImage" accept="image/png,image/jpeg,image/webp,image/gif" />
+        <small data-file-name>No file selected</small>
+      </label>
+
+      <label>
+        <span>Description</span>
+        <textarea
+          name="description"
+          rows="6"
+          placeholder="Add identifying details, colors, contents, brand, or any other clue."
+          required
+        ><%= formData.description || '' %></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="button">Publish Item</button>
+        <a href="/items" class="button button-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <aside class="side-card upload-preview-card">
+    <p class="eyebrow">Live Preview</p>
+    <h2>Image check</h2>
+    <p class="side-card-note">
+      A clean photo improves recognition when someone scans search results.
+    </p>
+    <div class="upload-preview-frame">
+      <img
+        src=""
+        alt="Selected item preview"
+        class="upload-preview-image"
+        data-image-preview
+        hidden
+      />
+      <div class="upload-preview-empty" data-image-empty>
+        <span>Preview</span>
+        <strong>Your uploaded item photo will appear here</strong>
+      </div>
+    </div>
+    <div class="upload-tips">
+      <span>Use neutral lighting</span>
+      <span>Show unique marks</span>
+      <span>Keep the item centered</span>
+    </div>
+  </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

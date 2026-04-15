@@ -1,0 +1,115 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="section-block compact-section page-masthead admin-masthead">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Admin Control</p>
+      <h1>Platform overview</h1>
+      <p class="masthead-copy">
+        Monitor activity, track recovery patterns, and keep the portal tidy for
+        everyone using it.
+      </p>
+    </div>
+    <div class="masthead-pills">
+      <span class="feature-chip">Live stats</span>
+      <span class="feature-chip">Recent users</span>
+      <span class="feature-chip">Recent listings</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Users</span>
+      <strong><%= stats.totalUsers %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Total Items</span>
+      <strong><%= stats.totalItems %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Lost Items</span>
+      <strong><%= stats.lostItems %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Found Items</span>
+      <strong><%= stats.foundItems %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Open Cases</span>
+      <strong><%= stats.openItems %></strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Recovered</span>
+      <strong><%= stats.recoveredItems %></strong>
+    </article>
+  </div>
+</section>
+
+<section class="two-column-section">
+  <article class="table-card">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recent Users</p>
+        <h2>Latest registrations</h2>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% latestUsers.forEach((user) => { %>
+          <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= capitalize(user.role) %></td>
+            <td><%= formatDate(user.createdAt) %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="table-card">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recent Items</p>
+        <h2>Latest records</h2>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Reporter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% latestItems.forEach((item) => { %>
+          <tr>
+            <td><a href="/items/<%= item._id %>"><%= item.title %></a></td>
+            <td><%= capitalize(item.type) %></td>
+            <td><%= capitalize(item.status) %></td>
+            <td><%= item.reporter ? item.reporter.name : 'Unknown' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,84 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="auth-layout">
+  <div class="auth-copy">
+    <div class="auth-orbit">
+      <span class="auth-orbit-ring auth-orbit-ring-a"></span>
+      <span class="auth-orbit-ring auth-orbit-ring-b"></span>
+      <div class="auth-orbit-core">GO</div>
+    </div>
+    <p class="eyebrow">Create your account</p>
+    <h1>Join the portal and start reporting lost or found items.</h1>
+    <p>
+      A registered account lets you manage your listings, view matches, and
+      contact the right person quickly.
+    </p>
+    <div class="auth-points">
+      <article>
+        <strong>One shared hub</strong>
+        <p>Lost items, found items, contact details, and recovery status.</p>
+      </article>
+      <article>
+        <strong>Fewer missed leads</strong>
+        <p>Search and match suggestions help people reconnect faster.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-card-topline"></div>
+    <h2>Register</h2>
+    <form action="/register" method="POST" class="stack-form">
+      <label>
+        <span>Full name</span>
+        <input
+          type="text"
+          name="name"
+          value="<%= formData.name || '' %>"
+          placeholder="Enter your name"
+          required
+        />
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input
+          type="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          placeholder="name@example.com"
+          required
+        />
+      </label>
+
+      <label>
+        <span>Phone</span>
+        <input
+          type="text"
+          name="phone"
+          value="<%= formData.phone || '' %>"
+          placeholder="Optional contact number"
+        />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" placeholder="Minimum 8 characters" required />
+      </label>
+
+      <label>
+        <span>Confirm password</span>
+        <input type="password" name="confirmPassword" placeholder="Repeat password" required />
+      </label>
+
+      <button type="submit" class="button full-width">Create account</button>
+    </form>
+
+    <p class="form-footnote">
+      Already registered? <a href="/login">Log in here</a>.
+    </p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

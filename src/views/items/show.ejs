@@ -1,0 +1,133 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="detail-layout detail-layout-rich">
+  <div class="detail-main">
+    <article class="detail-card">
+      <div class="item-card-top">
+        <span class="pill pill-<%= item.type %>"><%= capitalize(item.type) %></span>
+        <span class="pill pill-neutral"><%= capitalize(item.status) %></span>
+      </div>
+
+      <% if (item.imageUrl) { %>
+      <div class="detail-image-shell">
+        <img
+          src="<%= item.imageUrl %>"
+          alt="<%= item.title %> photo"
+          class="detail-image"
+        />
+      </div>
+      <% } %>
+
+      <p class="detail-lead">Item profile</p>
+      <h1><%= item.title %></h1>
+      <p class="detail-description"><%= item.description %></p>
+
+      <div class="detail-tags">
+        <span class="feature-chip"><%= item.category %></span>
+        <span class="feature-chip"><%= item.location %></span>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <strong>Category</strong>
+          <p><%= item.category %></p>
+        </div>
+        <div>
+          <strong>Location</strong>
+          <p><%= item.location %></p>
+        </div>
+        <div>
+          <strong>Incident date</strong>
+          <p><%= formatDate(item.incidentDate) %></p>
+        </div>
+        <div>
+          <strong>Posted on</strong>
+          <p><%= formatDate(item.createdAt) %></p>
+        </div>
+      </div>
+    </article>
+
+    <section class="section-block nested-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Suggested Matches</p>
+          <h2>Potential opposite listings</h2>
+        </div>
+      </div>
+
+      <% if (suggestedMatches.length) { %>
+      <div class="card-grid">
+        <% suggestedMatches.forEach((match) => { %>
+        <%- include('../partials/item-card', { item: match }) %>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <div class="empty-state">
+        <h3>No strong matches yet</h3>
+        <p>New related listings will appear here as they are posted.</p>
+      </div>
+      <% } %>
+    </section>
+  </div>
+
+  <aside class="detail-sidebar">
+    <article class="side-card">
+      <h2>Contact Details</h2>
+      <p class="side-card-note">Reach out directly to coordinate return or pickup.</p>
+      <% if (currentUser && item.reporter) { %>
+      <p><strong>Name:</strong> <%= item.reporter.name %></p>
+      <p><strong>Email:</strong> <%= item.reporter.email %></p>
+      <p>
+        <strong>Phone:</strong>
+        <%= item.reporter.phone ? item.reporter.phone : 'Not provided' %>
+      </p>
+      <% } else if (currentUser) { %>
+      <p>The original reporter is no longer available.</p>
+      <% } else { %>
+      <p>Log in to view the owner or finder contact details.</p>
+      <a href="/login" class="button small-button">Login to Continue</a>
+      <% } %>
+    </article>
+
+    <% if (canManage) { %>
+    <article class="side-card">
+      <h2>Manage Item</h2>
+      <p class="side-card-note">Update the status as leads come in or once the item is recovered.</p>
+      <form action="/items/<%= item._id %>/status" method="POST" class="stack-form">
+        <label>
+          <span>Status</span>
+          <select name="status">
+            <% statuses.forEach((status) => { %>
+            <option value="<%= status %>" <%= item.status === status ? 'selected' : '' %>>
+              <%= capitalize(status) %>
+            </option>
+            <% }) %>
+          </select>
+        </label>
+        <button type="submit" class="button full-width">Update Status</button>
+      </form>
+
+      <form
+        action="/items/<%= item._id %>/delete"
+        method="POST"
+        class="stack-form danger-zone"
+        onsubmit="return confirm('Delete this item permanently?');"
+      >
+        <button type="submit" class="danger-button full-width">Delete Item</button>
+      </form>
+    </article>
+    <% } %>
+
+    <article class="side-card side-card-ambient">
+      <p class="eyebrow">Tip</p>
+      <h2>Make matching easier</h2>
+      <p class="side-card-note">
+        Mention brand, color, scratches, stickers, or anything uniquely
+        identifiable when you post an item.
+      </p>
+    </article>
+  </aside>
+</section>
+
+<%- include('../partials/footer') %>

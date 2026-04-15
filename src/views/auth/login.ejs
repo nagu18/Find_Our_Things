@@ -1,0 +1,58 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="auth-layout">
+  <div class="auth-copy">
+    <div class="auth-orbit">
+      <span class="auth-orbit-ring auth-orbit-ring-a"></span>
+      <span class="auth-orbit-ring auth-orbit-ring-b"></span>
+      <div class="auth-orbit-core">LF</div>
+    </div>
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in to manage your lost and found listings.</h1>
+    <p>
+      Once logged in, you can post items, browse matches, and update recovery
+      status from your dashboard.
+    </p>
+    <div class="auth-points">
+      <article>
+        <strong>Post faster</strong>
+        <p>Create new lost or found records in one place.</p>
+      </article>
+      <article>
+        <strong>Track progress</strong>
+        <p>Review matches and update recovery status any time.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-card-topline"></div>
+    <h2>Login</h2>
+    <form action="/login" method="POST" class="stack-form">
+      <label>
+        <span>Email</span>
+        <input
+          type="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          placeholder="name@example.com"
+          required
+        />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" placeholder="Your password" required />
+      </label>
+
+      <button type="submit" class="button full-width">Login</button>
+    </form>
+
+    <p class="form-footnote">
+      New here? <a href="/register">Create an account</a>.
+    </p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

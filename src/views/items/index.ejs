@@ -1,0 +1,115 @@
+<%- include('../partials/head', { pageTitle }) %>
+<%- include('../partials/nav') %>
+
+<section class="section-block compact-section filter-shell page-masthead">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Browse Listings</p>
+      <h1>Search lost and found records</h1>
+      <p class="masthead-copy">
+        Start broad, then zoom in with filters to find the closest possible
+        match for your item.
+      </p>
+    </div>
+    <div class="masthead-pills">
+      <a class="feature-chip feature-chip-link" href="/items?type=lost">Lost only</a>
+      <a class="feature-chip feature-chip-link" href="/items?type=found">Found only</a>
+      <a class="feature-chip feature-chip-link" href="/items?status=open">Open cases</a>
+    </div>
+  </div>
+
+  <div class="filter-intro">
+    <p>
+      Explore every listing in one place, then narrow the results using type,
+      category, location, and status filters.
+    </p>
+  </div>
+
+  <form action="/items" method="GET" class="filter-panel">
+    <label>
+      <span>Keyword</span>
+      <input type="text" name="q" value="<%= filters.q %>" placeholder="Phone, wallet, ID card..." />
+    </label>
+
+    <label>
+      <span>Type</span>
+      <select name="type">
+        <option value="">All types</option>
+        <option value="lost" <%= filters.type === 'lost' ? 'selected' : '' %>>Lost</option>
+        <option value="found" <%= filters.type === 'found' ? 'selected' : '' %>>Found</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Category</span>
+      <select name="category">
+        <option value="">All categories</option>
+        <% categories.forEach((category) => { %>
+        <option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>>
+          <%= category %>
+        </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>
+      <span>Status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        <% statuses.forEach((status) => { %>
+        <option value="<%= status %>" <%= filters.status === status ? 'selected' : '' %>>
+          <%= capitalize(status) %>
+        </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>
+      <span>Location</span>
+      <input type="text" name="location" value="<%= filters.location %>" placeholder="Library, bus stop..." />
+    </label>
+
+    <div class="filter-actions">
+      <button type="submit" class="button">Apply Filters</button>
+      <a href="/items" class="button button-secondary">Reset</a>
+    </div>
+  </form>
+
+  <% if (filters.q || filters.type || filters.category || filters.status || filters.location) { %>
+  <div class="active-filter-row">
+    <span class="active-filter-label">Active filters</span>
+    <% if (filters.q) { %><span class="active-filter-chip">Keyword: <%= filters.q %></span><% } %>
+    <% if (filters.type) { %><span class="active-filter-chip">Type: <%= capitalize(filters.type) %></span><% } %>
+    <% if (filters.category) { %><span class="active-filter-chip">Category: <%= filters.category %></span><% } %>
+    <% if (filters.status) { %><span class="active-filter-chip">Status: <%= capitalize(filters.status) %></span><% } %>
+    <% if (filters.location) { %><span class="active-filter-chip">Location: <%= filters.location %></span><% } %>
+  </div>
+  <% } %>
+</section>
+
+<section class="section-block result-shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Results</p>
+      <h2><%= items.length %> item<%= items.length === 1 ? '' : 's' %> found</h2>
+    </div>
+    <% if (currentUser) { %>
+    <a class="button small-button" href="/items/new">Post a new item</a>
+    <% } %>
+  </div>
+
+  <% if (items.length) { %>
+  <div class="card-grid">
+    <% items.forEach((item) => { %>
+    <%- include('../partials/item-card', { item }) %>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <h3>No matching items yet</h3>
+    <p>Try widening your filters or add a new record to help others find it.</p>
+  </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,74 @@
+<header class="site-header">
+  <div class="shell nav-shell">
+    <a class="brand" href="/">
+      <span class="brand-mark">LF</span>
+      <span>
+        <strong>Lost and Found Portal</strong>
+        <small>Report, search, recover</small>
+      </span>
+    </a>
+
+    <div class="nav-utility">
+      <div class="nav-status">
+        <span class="nav-status-dot"></span>
+        <span>Portal online</span>
+      </div>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        data-nav-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav-links" id="site-navigation" data-nav-panel>
+      <a href="/" class="<%= activePath === '/' ? 'is-active' : '' %>">Home</a>
+      <a
+        href="/items"
+        class="<%= activePath.startsWith('/items') ? 'is-active' : '' %>"
+        >Browse</a
+      >
+
+      <% if (currentUser) { %>
+      <a
+        href="/items/new"
+        class="<%= activePath === '/items/new' ? 'is-active' : '' %>"
+        >Post Item</a
+      >
+      <a
+        href="/dashboard"
+        class="<%= activePath === '/dashboard' || activePath === '/items/dashboard' ? 'is-active' : '' %>"
+        >Dashboard</a
+      >
+      <% if (currentUser.role === 'admin') { %>
+      <a
+        href="/admin"
+        class="<%= activePath.startsWith('/admin') ? 'is-active' : '' %>"
+        >Admin</a
+      >
+      <% } %>
+      <form action="/logout" method="POST" class="inline-form">
+        <button type="submit" class="ghost-button">Logout</button>
+      </form>
+      <% } else { %>
+      <a href="/login" class="<%= activePath === '/login' ? 'is-active' : '' %>"
+        >Login</a
+      >
+      <a
+        href="/register"
+        class="button small-button <%= activePath === '/register' ? 'is-active' : '' %>"
+        >Get Started</a
+      >
+      <% } %>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="shell main-shell">
+    <%- include('message') %>
+  </div>

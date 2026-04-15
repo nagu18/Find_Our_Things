@@ -1,0 +1,139 @@
+<%- include('partials/head', { pageTitle }) %>
+<%- include('partials/nav') %>
+
+<section class="hero hero-home">
+  <div class="hero-copy">
+    <div class="hero-kicker">
+      <p class="eyebrow">Centralized recovery portal</p>
+      <span class="hero-badge">Live match suggestions</span>
+    </div>
+    <h1>Report lost items, track found items, and reconnect people faster.</h1>
+    <p class="hero-text">
+      This portal turns the PDF concept into a working web project with
+      registration, item posting, search, matching, and admin oversight.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="/items">Browse Items</a>
+      <a class="button button-secondary" href="/items/new">Post an Item</a>
+    </div>
+    <div class="hero-mini-grid">
+      <article class="hero-mini-card">
+        <span>Fast reporting</span>
+        <strong>Lost or found in under a minute</strong>
+      </article>
+      <article class="hero-mini-card">
+        <span>Shared view</span>
+        <strong>One place for owners, finders, and admins</strong>
+      </article>
+    </div>
+  </div>
+
+  <div class="hero-panel hero-stage">
+    <div class="hero-stage-glow hero-stage-glow-a"></div>
+    <div class="hero-stage-glow hero-stage-glow-b"></div>
+
+    <article class="signal-card signal-card-primary">
+      <div class="signal-card-top">
+        <span class="pill pill-found">Recovery board</span>
+        <span class="signal-dot"></span>
+      </div>
+      <h2>Portal activity snapshot</h2>
+      <div class="signal-stat-grid">
+        <article>
+          <span>Listed Items</span>
+          <strong><%= stats.totalItems %></strong>
+        </article>
+        <article>
+          <span>Open Cases</span>
+          <strong><%= stats.openItems %></strong>
+        </article>
+        <article>
+          <span>Registered Users</span>
+          <strong><%= stats.userCount %></strong>
+        </article>
+      </div>
+    </article>
+
+    <article class="signal-card signal-card-secondary">
+      <span class="signal-label">Match Engine</span>
+      <p>
+        New listings are checked against opposite-type records using category,
+        location, and keyword similarity.
+      </p>
+    </article>
+
+    <article class="signal-card signal-card-tertiary">
+      <span class="signal-label">Recovery path</span>
+      <div class="feature-stack">
+        <div class="feature-chip">Secure login</div>
+        <div class="feature-chip">Keyword filters</div>
+        <div class="feature-chip">Lost vs found matching</div>
+        <div class="feature-chip">Admin monitoring</div>
+      </div>
+    </article>
+
+    <div class="hero-wave">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>Simple flow from report to recovery</h2>
+    </div>
+  </div>
+
+  <div class="steps-grid">
+    <article class="step-card">
+      <span>01</span>
+      <h3>Register and log in</h3>
+      <p>Create an account to manage lost or found item records securely.</p>
+    </article>
+    <article class="step-card">
+      <span>02</span>
+      <h3>Post item details</h3>
+      <p>Add title, category, description, location, and incident date.</p>
+    </article>
+    <article class="step-card">
+      <span>03</span>
+      <h3>Search and match</h3>
+      <p>Use filters to browse listings and review suggested matches instantly.</p>
+    </article>
+    <article class="step-card">
+      <span>04</span>
+      <h3>Contact and recover</h3>
+      <p>Reach the owner or finder through the contact details on each listing.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Recent Listings</p>
+      <h2>Latest items in the portal</h2>
+    </div>
+    <a class="text-link" href="/items">See all items</a>
+  </div>
+
+  <% if (recentItems.length) { %>
+  <div class="card-grid">
+    <% recentItems.forEach((item) => { %>
+    <%- include('partials/item-card', { item }) %>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <h3>No items posted yet</h3>
+    <p>Be the first person to add a lost or found listing to the portal.</p>
+  </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
